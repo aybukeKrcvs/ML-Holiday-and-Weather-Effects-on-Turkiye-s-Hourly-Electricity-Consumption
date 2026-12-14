@@ -29,6 +29,16 @@ CITIES = {
     "erzurum": (39.90, 41.27),
     "gaziantep": (37.07, 37.38),
 }
+# Regional population shares, TÜİK ADNKS, mean of 2018-2023 (training years only)
+CITY_WEIGHTS = {
+    "istanbul": 0.3088,   # Marmara
+    "izmir": 0.1278,      # Ege
+    "antalya": 0.1282,    # Akdeniz
+    "ankara": 0.1596,     # İç Anadolu
+    "samsun": 0.0950,     # Karadeniz
+    "erzurum": 0.0718,    # Doğu Anadolu
+    "gaziantep": 0.1088,  # Güneydoğu Anadolu
+}
 
 # Degree-hour base temperatures in deg C (a common choice, document it in the report)
 HEATING_BASE = 18.0

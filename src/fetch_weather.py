@@ -1,4 +1,4 @@
-"""Download hourly historical weather for five cities from the Open-Meteo Historical
+"""Download hourly historical weather for seven cities from the Open-Meteo Historical
 Weather API (ERA5-based reanalysis).
 
 Licence: CC BY 4.0. Cite: Zippenfenig, P. (2023). Open-Meteo.com Weather API.

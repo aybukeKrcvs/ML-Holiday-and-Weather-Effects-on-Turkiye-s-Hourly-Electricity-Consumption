@@ -1,4 +1,4 @@
-"""Merge consumption, weather and holidays into one hourly table with all feature groups.
+f"""Merge consumption, weather and holidays into one hourly table with all feature groups.
 
 Forecast setting: each hour t is predicted 24 hours ahead, so load-based features only use
 values up to t-24. Weather at hour t is observed weather, used as a stand-in for a perfect
@@ -95,7 +95,7 @@ def add_calendar_features(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def add_weather_features(df: pd.DataFrame) -> pd.DataFrame:
-    """Group W: hourly five-city averages plus daily aggregates and a 24 h rolling mean."""
+    """Group W: hourly seven-city averages plus daily aggregates and a 24 h rolling mean."""
     w = pd.read_csv(RAW_DIR / "weather_hourly.csv", parse_dates=["datetime"])
     w = (w.groupby("datetime")[["temperature_2m", "apparent_temperature", "relative_humidity_2m"]]
            .mean()
