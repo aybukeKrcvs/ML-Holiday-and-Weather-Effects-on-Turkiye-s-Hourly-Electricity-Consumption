@@ -10,27 +10,29 @@ copy .env.example .env      # Windows (macOS/Linux: cp .env.example .env)
 ## Run order
 ```bash
 cd src
-python fetch_epias.py      # -> data/raw/epias_realtime_consumption.csv, epias_load_estimation_plan.csv
-python fetch_weather.py    # -> data/raw/weather_hourly.csv
-# fill data/holidays_religious.csv from the Resmi Gazete (16 rows) before the next step
-python build_features.py   # -> data/processed/features_hourly.csv
+python fetch_epias.py                 # -> data/raw/epias_realtime_consumption.csv, epias_load_estimation_plan.csv
+python fetch_weather.py               # -> data/raw/weather_hourly.csv (seven cities)
+python compute_population_weights.py  # -> data/population_weights.csv, CITY_WEIGHTS for config.py
+# fill data/holidays_religious.csv (16 rows) and admin_leave_days in data/holidays_national.csv
+python check_holidays.py              # checks the holiday tables (training years) -> results/eda/holidays/
+python build_features.py              # -> data/processed/features_hourly.csv
 ```
 
-## Data sources and terms
-- **EPİAŞ Transparency Platform**, real-time consumption (data provider TEİAŞ). The platform
-  states that all content and data may be reproduced and used provided the source is cited.
-  Raw data is not committed; run `fetch_epias.py` to download it.
-- **Open-Meteo Historical Weather API** (ERA5 reanalysis), CC BY 4.0.
-  Zippenfenig, P. (2023). Open-Meteo.com Weather API. Zenodo. https://doi.org/10.5281/zenodo.7970649
-- **Official holiday calendar**, Resmi Gazete (references in `data/holidays_religious.csv`).
+## Forecast setting
+All 24 hours of day D are forecast on day D-1 at 10:00. Load features therefore use values
+up to the same hour of D-2 (`HORIZON = 48` in `config.py`): `lag_48`, `lag_168`, and 7-/28-day
+mean load ending at t-48.
 
-## Feature groups (see `FEATURE_SETS` in `src/build_features.py`)
+## Data sources and terms
+See `data/README.md` for every file, its source, licence and download date.
+
+## Feature groups (`FEATURE_SETS` in `src/build_features.py`)
 | Group | Content |
 |---|---|
-| L | lag_24, lag_168, 7-day and 28-day mean load ending at t-24 |
-| A | hour, day of week, month, weekend, cyclic encodings |
-| W | 5-city hourly temperature, apparent temperature, humidity, degree-hours, 24 h rolling and daily temperature |
-| H | religious and national holidays, arife (afternoon), extension and bridge days, lag-is-day-off flags |
+| A | calendar (hour, day of week, month, weekend, cyclic encodings) + lagged load (lag_48, lag_168, level_7d, level_28d) |
+| B | weather: temperature, apparent temperature, humidity, degree-hours, 24 h rolling and daily temperature; computed per city, then weighted by regional population (seven cities) |
+| C | national holidays: holiday, arife afternoon (28 Ekim), bridge day, extended day, break length |
+| D | religious holidays: holiday, Ramazan/Kurban, day index, arife afternoon, bridge day, extended day, break length; lag_48 / lag_168 falls on a day off |
 
-Ablation steps: `A+L` -> `A+L+W` -> `A+L+W+H` (`ABLATION_STEPS`).
-`day_type` and `split` columns are for evaluation only and must never be used as features.
+Ablation steps (`ABLATION_STEPS`): `A` -> `A+B` -> `A+B+C` -> `A+B+C+D`.
+`day_type`, `split` and `special_period` are for evaluation only and must never be used as features.

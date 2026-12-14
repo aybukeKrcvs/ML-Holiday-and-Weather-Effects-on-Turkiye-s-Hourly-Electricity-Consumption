@@ -1,7 +1,25 @@
-# Fill one row per religious holiday period 2018-2025 (16 rows: 8 Ramazan + 8 Kurban).
-# Take every date from the Resmi Gazete / official announcements and write the reference in "source".
+# One row per religious holiday period 2018-2025 (16 rows: 8 Ramazan + 8 Kurban).
+# Take every date from official sources and write the reference in "source".
 # holiday: ramazan or kurban
-# arife_date: the eve (half day off from 13:00)
-# start_date / end_date: first and last official holiday day
-# extended_start / extended_end: administrative-leave extension (e.g. 9-day holiday); leave empty if none
-holiday,arife_date,start_date,end_date,extended_start,extended_end,source
+# arife_date: the eve (half day off from 13:00 by law)
+# start_date / end_date: first and last official holiday day (Ramazan 3 days, Kurban 4 days)
+# admin_leave_days: idari izin days from the Presidential circular, separated by ";"
+#   e.g. 2024-04-08;2024-04-09   (leave empty if there was none).
+#   Do NOT type weekends: the code adds weekends that touch the break automatically.
+holiday,arife_date,start_date,end_date,admin_leave_days,source
+ramazan,2018-06-14,2018-06-15,2018-06-17,,
+kurban,2018-08-20,2018-08-21,2018-08-24,2018-08-20,
+ramazan,2019-06-03,2019-06-04,2019-06-06,2019-06-07,
+kurban,2019-08-10,2019-08-11,2019-08-14,,
+ramazan,2020-05-23,2020-05-24,2020-05-26,,
+kurban,2020-07-30,2020-07-31,2020-08-03,,
+ramazan,2021-05-12,2021-05-13,2021-05-15,2021-05-10;2021-05-11;2021-05-12,
+kurban,2021-07-19,2021-07-20,2021-07-23,2021-07-19,
+ramazan,2022-05-01,2022-05-02,2022-05-04,2022-05-01,
+kurban,2022-07-08,2022-07-09,2022-07-12,2022-07-13;2022-07-14,
+ramazan,2023-04-20,2023-04-21,2023-04-23,,
+kurban,2023-06-27,2023-06-28,2023-07-01,2023-06-26;2023-06-27,
+ramazan,2024-04-09,2024-04-10,2024-04-12,2024-04-08;2024-04-09,
+kurban,2024-06-15,2024-06-16,2024-06-19,2024-06-20;2024-06-21,
+ramazan,2025-03-29,2025-03-30,2025-04-01,2025-04-02;2025-04-03;2025-04-04,
+kurban,2025-06-05,2025-06-06,2025-06-09,,
