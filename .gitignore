@@ -1,0 +1,12 @@
+# secrets
+.env
+
+# data (downloaded by scripts, not committed)
+data/raw/epias_cache/
+data/processed/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

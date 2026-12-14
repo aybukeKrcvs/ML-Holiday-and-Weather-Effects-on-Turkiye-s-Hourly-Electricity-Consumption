@@ -1,0 +1,7 @@
+# Fill one row per religious holiday period 2018-2025 (16 rows: 8 Ramazan + 8 Kurban).
+# Take every date from the Resmi Gazete / official announcements and write the reference in "source".
+# holiday: ramazan or kurban
+# arife_date: the eve (half day off from 13:00)
+# start_date / end_date: first and last official holiday day
+# extended_start / extended_end: administrative-leave extension (e.g. 9-day holiday); leave empty if none
+holiday,arife_date,start_date,end_date,extended_start,extended_end,source
