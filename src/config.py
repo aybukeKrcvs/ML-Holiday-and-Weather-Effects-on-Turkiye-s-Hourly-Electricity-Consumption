@@ -19,13 +19,15 @@ END_DATE = "2025-12-31"
 TRAIN_END = "2023-12-31 23:00"
 VAL_END = "2024-12-31 23:00"
 
-# Five large cities for the weather average (lat, lon)
+# Seven large cities for the weather average (lat, lon)
 CITIES = {
     "istanbul": (41.01, 28.98),
-    "ankara": (39.93, 32.86),
     "izmir": (38.42, 27.14),
-    "bursa": (40.19, 29.06),
     "antalya": (36.90, 30.70),
+    "ankara": (39.93, 32.86),
+    "samsun": (41.29, 36.33),
+    "erzurum": (39.90, 41.27),
+    "gaziantep": (37.07, 37.38),
 }
 
 # Degree-hour base temperatures in deg C (a common choice, document it in the report)
