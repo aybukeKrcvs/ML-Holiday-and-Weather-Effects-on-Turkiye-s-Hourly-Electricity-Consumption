@@ -1,0 +1,12 @@
+check,value
+count (hours),52584
+mean (MWh),35167.36018674882
+std (MWh),5743.7579720992635
+min (MWh),15333.3
+min at,2020-05-25 07:00:00
+max (MWh),55575.02
+max at,2021-08-04 14:00:00
+zero or negative values,0
+"typical placeholder codes (-1, 0, 9999, 99999)",0
+skewness,0.15965373619896103
+excess kurtosis,-0.22847621657402117

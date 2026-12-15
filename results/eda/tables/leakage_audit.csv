@@ -1,0 +1,50 @@
+column,role,note
+load,not a feature,target
+was_interpolated,not a feature,not a feature: data-cleaning bookkeeping
+lag_48,"feature, group A",known at D-1 10:00
+lag_168,"feature, group A",known at D-1 10:00
+level_7d,"feature, group A",known at D-1 10:00
+level_28d,"feature, group A",known at D-1 10:00
+target_ratio,not a feature,FORBIDDEN: computed from the target (load / level_7d)
+hour,"feature, group A",known at D-1 10:00
+dayofweek,"feature, group A",known at D-1 10:00
+month,"feature, group A",known at D-1 10:00
+is_weekend,"feature, group A",known at D-1 10:00
+hour_sin,"feature, group A",known at D-1 10:00
+hour_cos,"feature, group A",known at D-1 10:00
+doy_sin,"feature, group A",known at D-1 10:00
+doy_cos,"feature, group A",known at D-1 10:00
+temp,"feature, group B",known at D-1 10:00
+apparent_temp,"feature, group B",known at D-1 10:00
+humidity,"feature, group B",known at D-1 10:00
+hdh,"feature, group B",known at D-1 10:00
+cdh,"feature, group B",known at D-1 10:00
+temp_roll24,"feature, group B",known at D-1 10:00
+temp_day_mean,"feature, group B",known at D-1 10:00
+temp_day_min,"feature, group B",known at D-1 10:00
+temp_day_max,"feature, group B",known at D-1 10:00
+hdd_day,"feature, group B",known at D-1 10:00
+cdd_day,"feature, group B",known at D-1 10:00
+is_national_holiday,"feature, group C",known at D-1 10:00
+is_national_arife,not a feature,"helper: full-day flag, the model uses the afternoon flag"
+is_national_extended,"feature, group C",known at D-1 10:00
+is_national_bridge_day,"feature, group C",known at D-1 10:00
+national_break_length,"feature, group C",known at D-1 10:00
+is_religious_holiday,"feature, group D",known at D-1 10:00
+is_religious_arife,not a feature,"helper: full-day flag, the model uses the afternoon flag"
+is_religious_extended,"feature, group D",known at D-1 10:00
+is_religious_bridge_day,"feature, group D",known at D-1 10:00
+religious_break_length,"feature, group D",known at D-1 10:00
+religious_type,not a feature,"helper: text column, encoded as is_ramazan / is_kurban"
+religious_day_index,"feature, group D",known at D-1 10:00
+post_religious_week,not a feature,evaluation only: error breakdown
+is_day_off,not a feature,helper: used to build the lag_*_is_day_off features
+is_ramazan,"feature, group D",known at D-1 10:00
+is_kurban,"feature, group D",known at D-1 10:00
+is_national_arife_afternoon,"feature, group C",known at D-1 10:00
+is_religious_arife_afternoon,"feature, group D",known at D-1 10:00
+lag_48_is_day_off,"feature, group D",known at D-1 10:00
+lag168_is_day_off,"feature, group D",known at D-1 10:00
+day_type,not a feature,evaluation only: error breakdown by day type
+split,not a feature,evaluation only: train/val/test label
+special_period,not a feature,evaluation only: unusual-period label (not known in advance)

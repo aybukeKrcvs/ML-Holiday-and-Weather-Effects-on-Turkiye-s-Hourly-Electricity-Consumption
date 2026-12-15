@@ -117,7 +117,7 @@ def national_summary(daily: pd.Series, table: pd.DataFrame) -> None:
     print(summary.round(2).to_string())
 
 
-def event_comparison(daily: pd.Series, table: pd.DataFrame) -> None:
+def event_comparison_table(daily: pd.Series, table: pd.DataFrame) -> pd.DataFrame:
     """Compare every kind of special day with ONE method and ALL its occurrences:
     consumption / typical same weekday. Weekend days are compared with typical weekends."""
     t = table.set_index("date").reindex(daily.index)
@@ -146,8 +146,8 @@ def event_comparison(daily: pd.Series, table: pd.DataFrame) -> None:
         "weekend inside religious break": (t["is_religious_extended"] == 1) & ~wd,
         "post-break gap weekday (unofficial)": gap & (t["is_day_off"] == 0),
         "national holiday (weekday)": (t["is_national_holiday"] == 1) & wd & (t["is_religious_holiday"] == 0),
-        "national arife 28 Ekim (weekday)": (t["is_national_arife"] == 1) & wd & (t["is_day_off"] == 0),
-        "31 Aralik (weekday, unofficial)": dec31 & wd,
+        "national arife, 28 October (weekday)": (t["is_national_arife"] == 1) & wd & (t["is_day_off"] == 0),
+        "31 December (weekday, unofficial)": dec31 & wd,
     }
     rows = []
     for name, m in groups.items():
@@ -155,7 +155,11 @@ def event_comparison(daily: pd.Series, table: pd.DataFrame) -> None:
         if len(v):
             rows.append({"day type": name, "n": len(v), "mean": v.mean(),
                          "min": v.min(), "max": v.max()})
-    out = pd.DataFrame(rows).sort_values("mean").set_index("day type")
+    return pd.DataFrame(rows).sort_values("mean").set_index("day type")
+
+
+def event_comparison(daily: pd.Series, table: pd.DataFrame) -> None:
+    out = event_comparison_table(daily, table)
     OUT.mkdir(parents=True, exist_ok=True)
     out.to_csv(OUT / "day_type_comparison.csv")
     print("\nAll special day types, consumption / typical same weekday (1.00 = normal):")

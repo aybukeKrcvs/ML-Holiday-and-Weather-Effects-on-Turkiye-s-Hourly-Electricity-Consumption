@@ -1,0 +1,4 @@
+split,first_hour,last_hour,rows,expected_hours,missing_hours,duplicated_timestamps,missing_values
+train,2018-01-01,2023-12-31 23:00:00,52584,52584,0,0,0
+val,2024-01-01,2024-12-31 23:00:00,8784,8784,0,0,0
+test,2025-01-01,2025-12-31 23:00:00,8760,8760,0,0,0

@@ -2,7 +2,7 @@
 
 ## Setup
 ```bash
-pip install Python 3.11.9
+# tested with Python 3.11.9
 pip install -r requirements.txt
 copy .env.example .env      # Windows (macOS/Linux: cp .env.example .env)
 # then write your EPİAŞ username and password into .env
@@ -17,7 +17,10 @@ python compute_population_weights.py  # -> data/population_weights.csv, CITY_WEI
 # fill data/holidays_religious.csv (16 rows) and admin_leave_days in data/holidays_national.csv
 python check_holidays.py              # checks the holiday tables (training years) -> results/eda/holidays/
 python build_features.py              # -> data/processed/features_hourly.csv
+python eda.py                         # M2 data audit, outlier tables, figures F1-F6 (training years only)
 ```
+Or open `notebooks/M2_EDA_and_Baseline.ipynb` and run all cells: it calls the same
+functions in `src/` and shows the tables and figures.
 
 ## Forecast setting
 All 24 hours of day D are forecast on day D-1 at 10:00. Load features therefore use values
