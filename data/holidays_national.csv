@@ -3,7 +3,7 @@
 # arife_date: half day off from 13:00 (only 28 Ekim for national holidays)
 # admin_leave_days: idari izin days from the Presidential circular, separated by ";"
 #   e.g. 2020-10-30   (leave empty if there was none). Weekends are added automatically.
-# source: Law 2429, plus the Resmi Gazete reference of the circular if admin_leave_days is set
+# source: Law 2429
 holiday,date,arife_date,admin_leave_days,source
 new_year,2018-01-01,,,Law 2429
 23_nisan,2018-04-23,,,Law 2429
