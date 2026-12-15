@@ -31,7 +31,7 @@ is_national_extended,"feature, group C",known at D-1 10:00
 is_national_bridge_day,"feature, group C",known at D-1 10:00
 national_break_length,"feature, group C",known at D-1 10:00
 is_religious_holiday,"feature, group D",known at D-1 10:00
-is_religious_arife,not a feature,"helper: full-day flag, the model uses the afternoon flag"
+is_religious_arife,"feature, group D",known at D-1 10:00
 is_religious_extended,"feature, group D",known at D-1 10:00
 is_religious_bridge_day,"feature, group D",known at D-1 10:00
 religious_break_length,"feature, group D",known at D-1 10:00
@@ -42,7 +42,7 @@ is_day_off,not a feature,helper: used to build the lag_*_is_day_off features
 is_ramazan,"feature, group D",known at D-1 10:00
 is_kurban,"feature, group D",known at D-1 10:00
 is_national_arife_afternoon,"feature, group C",known at D-1 10:00
-is_religious_arife_afternoon,"feature, group D",known at D-1 10:00
+is_religious_arife_afternoon,not a feature,"not used: replaced by the full-day religious arife flag (load is low from the morning, see F4)"
 lag_48_is_day_off,"feature, group D",known at D-1 10:00
 lag168_is_day_off,"feature, group D",known at D-1 10:00
 day_type,not a feature,evaluation only: error breakdown by day type

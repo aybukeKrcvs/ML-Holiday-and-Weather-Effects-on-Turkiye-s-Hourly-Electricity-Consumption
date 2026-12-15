@@ -32,9 +32,12 @@ FEATURE_SETS = {
     # C: national (secular) holidays
     "C": ["is_national_holiday", "is_national_arife_afternoon", "is_national_bridge_day",
           "is_national_extended", "national_break_length"],
-    # D: religious holidays + "the lag value comes from a day off" flags
+    # D: religious holidays + "the lag value comes from a day off" flags.
+    # Religious arife uses the FULL-DAY flag: although the law makes only the afternoon
+    # (from 13:00) a holiday, training data show the load is low from the early morning
+    # (F4, results/eda/figures). The afternoon-only column stays in the table, unused.
     "D": ["is_religious_holiday", "is_ramazan", "is_kurban", "religious_day_index",
-          "is_religious_arife_afternoon", "is_religious_bridge_day", "is_religious_extended",
+          "is_religious_arife", "is_religious_bridge_day", "is_religious_extended",
           "religious_break_length", f"{LAG}_is_day_off", "lag168_is_day_off"],
 }
 ABLATION_STEPS = {
