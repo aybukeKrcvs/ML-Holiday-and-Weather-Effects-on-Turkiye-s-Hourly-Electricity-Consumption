@@ -29,8 +29,9 @@ FEATURE_SETS = {
     # B: weather, population-weighted over the seven region cities
     "B": ["temp", "apparent_temp", "humidity", "hdh", "cdh", "temp_roll24",
           "temp_day_mean", "temp_day_min", "temp_day_max", "hdd_day", "cdd_day"],
-    # C: national (secular) holidays
-    "C": ["is_national_holiday", "is_national_arife_afternoon", "is_national_bridge_day",
+    # C: national (secular) holidays. 28 Ekim (national arife) uses the full-day flag too,
+    # so both kinds of arife are encoded the same way (see the note on group D).
+    "C": ["is_national_holiday", "is_national_arife", "is_national_bridge_day",
           "is_national_extended", "national_break_length"],
     # D: religious holidays + "the lag value comes from a day off" flags.
     # Religious arife uses the FULL-DAY flag: although the law makes only the afternoon

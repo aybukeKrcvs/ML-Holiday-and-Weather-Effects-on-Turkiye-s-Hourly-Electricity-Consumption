@@ -35,8 +35,8 @@ See `data/README.md` for every file, its source, licence and download date.
 |---|---|
 | A | calendar (hour, day of week, month, weekend, cyclic encodings) + lagged load (lag_48, lag_168, level_7d, level_28d) |
 | B | weather: temperature, apparent temperature, humidity, degree-hours, 24 h rolling and daily temperature; computed per city, then weighted by regional population (seven cities) |
-| C | national holidays: holiday, arife afternoon (28 Ekim), bridge day, extended day, break length |
-| D | religious holidays: holiday, Ramazan/Kurban, day index, arife afternoon, bridge day, extended day, break length; lag_48 / lag_168 falls on a day off |
+| C | national holidays: holiday, arife (28 Ekim, full day), bridge day, extended day, break length |
+| D | religious holidays: holiday, Ramazan/Kurban, day index, arife (full day), bridge day, extended day, break length; lag_48 / lag_168 falls on a day off |
 
 Ablation steps (`ABLATION_STEPS`): `A` -> `A+B` -> `A+B+C` -> `A+B+C+D`.
 `day_type`, `split` and `special_period` are for evaluation only and must never be used as features.

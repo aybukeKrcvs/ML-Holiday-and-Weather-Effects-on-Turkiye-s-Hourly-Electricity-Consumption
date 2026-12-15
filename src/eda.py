@@ -145,7 +145,8 @@ def leakage_audit(columns) -> pd.DataFrame:
         "post_religious_week": "evaluation only: error breakdown",
         "is_day_off": "helper: used to build the lag_*_is_day_off features",
         "religious_type": "helper: text column, encoded as is_ramazan / is_kurban",
-        "is_national_arife": "helper: full-day flag, the model uses the afternoon flag",
+        "is_national_arife_afternoon": "not used: replaced by the full-day national arife "
+                                       "flag, encoded like the religious arife",
         "is_religious_arife_afternoon": "not used: replaced by the full-day religious arife "
                                         "flag (load is low from the morning, see F4)",
     }
