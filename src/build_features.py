@@ -1,4 +1,4 @@
-f"""Merge consumption, weather and holidays into one hourly table with all feature groups.
+"""Merge consumption, weather and holidays into one hourly table with all feature groups.
 
 Forecast setting (proposal): all hours of day D are forecast on day D-1 at 10:00, so
 load-based features only use values up to the same hour of D-2 (HORIZON = 48 h).
@@ -103,7 +103,6 @@ def add_calendar_features(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-<<<<<<< HEAD
 def city_weather_features(w: pd.DataFrame) -> pd.DataFrame:
     """All weather features for ONE city. Non-linear features (degree-hours, daily min/max,
     degree-days) must be computed per city BEFORE weighting: the degree-hours of an
@@ -114,20 +113,6 @@ def city_weather_features(w: pd.DataFrame) -> pd.DataFrame:
     f["humidity"] = w["relative_humidity_2m"]
     f["hdh"] = (HEATING_BASE - f["temp"]).clip(lower=0)   # heating degree-hours
     f["cdh"] = (f["temp"] - COOLING_BASE).clip(lower=0)   # cooling degree-hours
-=======
-def add_weather_features(df: pd.DataFrame) -> pd.DataFrame:
-    """Group W: hourly seven-city averages plus daily aggregates and a 24 h rolling mean."""
-    w = pd.read_csv(RAW_DIR / "weather_hourly.csv", parse_dates=["datetime"])
-    w = (w.groupby("datetime")[["temperature_2m", "apparent_temperature", "relative_humidity_2m"]]
-           .mean()
-           .rename(columns={"temperature_2m": "temp",
-                            "apparent_temperature": "apparent_temp",
-                            "relative_humidity_2m": "humidity"}))
-    df = df.join(w, how="left")
-
-    df["hdh"] = (HEATING_BASE - df["temp"]).clip(lower=0)   # heating degree-hours
-    df["cdh"] = (df["temp"] - COOLING_BASE).clip(lower=0)   # cooling degree-hours
->>>>>>> b78fa0a7b325cf8518d32a6c7b3c9a151b220da4
     # Buildings react with delay (thermal inertia): mean of the last 24 hours incl. t
     f["temp_roll24"] = f["temp"].rolling(24, min_periods=24).mean()
     # Daily aggregates of the same calendar day. In a real day-ahead setting these would
@@ -161,7 +146,10 @@ def add_weather_features(df: pd.DataFrame) -> pd.DataFrame:
 def add_holiday_features(df: pd.DataFrame) -> pd.DataFrame:
     """Groups C and D, plus a day_type column that is used only for reporting errors."""
     h = build_holiday_table().set_index("date")
-    df = df.join(h, on=df.index.normalize())
+    # Repeat each day's row for its 24 hours. reindex + set_axis keeps the hourly index and
+    # adds no helper column (join(on=array) would leave a stray "key_0" column behind).
+    hourly = h.reindex(df.index.normalize()).set_axis(df.index)
+    df = df.join(hourly)
     df["is_ramazan"] = (df["religious_type"] == "ramazan").astype(int)
     df["is_kurban"] = (df["religious_type"] == "kurban").astype(int)
     afternoon = df.index.hour >= 13   # arife is a half day off from 13:00

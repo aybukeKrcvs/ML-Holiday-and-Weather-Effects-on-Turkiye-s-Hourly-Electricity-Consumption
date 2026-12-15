@@ -2,6 +2,7 @@
 
 ## Setup
 ```bash
+pip install Python 3.11.9
 pip install -r requirements.txt
 copy .env.example .env      # Windows (macOS/Linux: cp .env.example .env)
 # then write your EPİAŞ username and password into .env
