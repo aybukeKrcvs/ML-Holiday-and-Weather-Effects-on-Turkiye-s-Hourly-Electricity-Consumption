@@ -1,0 +1,29 @@
+target,part,day_type,MAE,hours
+raw,CV,national_arife,1031.7,120
+raw,CV,national_holiday,1664.4,792
+raw,CV,ordinary,1013.4,40032
+raw,CV,post_religious_week,2431.3,1656
+raw,CV,religious_arife,2657.2,168
+raw,CV,religious_bridge,3205.0,216
+raw,CV,religious_holiday,2211.6,840
+raw,Val 2024,national_arife,1581.7,24
+raw,Val 2024,national_holiday,1267.1,168
+raw,Val 2024,ordinary,934.6,7968
+raw,Val 2024,post_religious_week,1536.2,336
+raw,Val 2024,religious_arife,1665.8,24
+raw,Val 2024,religious_bridge,2175.2,96
+raw,Val 2024,religious_holiday,1038.5,168
+relative,CV,national_arife,1051.7,120
+relative,CV,national_holiday,1839.8,792
+relative,CV,ordinary,978.6,40032
+relative,CV,post_religious_week,2635.0,1656
+relative,CV,religious_arife,2930.9,168
+relative,CV,religious_bridge,2448.5,216
+relative,CV,religious_holiday,1647.0,840
+relative,Val 2024,national_arife,2153.0,24
+relative,Val 2024,national_holiday,1205.8,168
+relative,Val 2024,ordinary,929.5,7968
+relative,Val 2024,post_religious_week,2207.2,336
+relative,Val 2024,religious_arife,1755.2,24
+relative,Val 2024,religious_bridge,1593.0,96
+relative,Val 2024,religious_holiday,1296.2,168
