@@ -1,3 +1,4 @@
 model,target,feature_set,MAE_cv_mean,MAE_cv_std,RMSE_cv_mean,RMSE_cv_std,R2_cv_mean,R2_cv_std,MAPE_cv_mean,MAPE_cv_std,skill_vs_SN_cv_mean,skill_vs_SN_cv_std,bias_cv_mean,bias_cv_std,train_MAE_cv_mean,train_MAE_cv_std,gap_cv_mean,gap_cv_std,MAE_val2024,RMSE_val2024,R2_val2024,MAPE_val2024,skill_vs_SN_val2024,bias_val2024,train_MAE_val2024,gap_val2024
 HistGradientBoosting,relative,A+B+C+D,1085.929,275.957,1545.371,342.042,0.918,0.034,3.12,0.8,0.358,0.163,245.042,513.017,74.123,37.247,1011.805,284.53,1004.439,1310.728,0.959,2.584,0.508,440.153,133.011,871.428
 HistGradientBoosting,raw,A+B+C+D,1110.54,374.314,1561.766,452.368,0.914,0.049,3.186,0.964,0.344,0.216,313.273,750.664,204.465,53.202,906.075,385.789,941.081,1257.053,0.962,2.371,0.539,574.025,275.282,665.799
+Seasonal naive,raw,lag_168,1693.02,51.937,2847.777,137.036,0.727,0.052,4.945,0.342,0.0,0.0,9.791,46.056,,,,,2042.26,3307.093,0.741,5.484,0.0,68.914,,

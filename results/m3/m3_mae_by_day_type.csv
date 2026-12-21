@@ -27,3 +27,17 @@ HistGradientBoosting,relative,A+B+C+D,Val 2024,post_religious_week,336,2208.5
 HistGradientBoosting,relative,A+B+C+D,Val 2024,religious_arife,24,1453.9
 HistGradientBoosting,relative,A+B+C+D,Val 2024,religious_bridge,96,1745.6
 HistGradientBoosting,relative,A+B+C+D,Val 2024,religious_holiday,168,1561.9
+Seasonal naive,raw,lag_168,CV,national_arife,120,1314.3
+Seasonal naive,raw,lag_168,CV,national_holiday,792,3291.4
+Seasonal naive,raw,lag_168,CV,ordinary,40032,1236.1
+Seasonal naive,raw,lag_168,CV,post_religious_week,1656,7001.3
+Seasonal naive,raw,lag_168,CV,religious_arife,168,6562.7
+Seasonal naive,raw,lag_168,CV,religious_bridge,216,4893.7
+Seasonal naive,raw,lag_168,CV,religious_holiday,840,9752.6
+Seasonal naive,raw,lag_168,Val 2024,national_arife,24,3057.1
+Seasonal naive,raw,lag_168,Val 2024,national_holiday,168,3793.8
+Seasonal naive,raw,lag_168,Val 2024,ordinary,7968,1502.2
+Seasonal naive,raw,lag_168,Val 2024,post_religious_week,336,8121.9
+Seasonal naive,raw,lag_168,Val 2024,religious_arife,24,6014.1
+Seasonal naive,raw,lag_168,Val 2024,religious_bridge,96,5430.0
+Seasonal naive,raw,lag_168,Val 2024,religious_holiday,168,11095.9
