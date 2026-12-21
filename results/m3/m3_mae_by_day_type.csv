@@ -41,3 +41,31 @@ Seasonal naive,raw,lag_168,Val 2024,post_religious_week,336,8121.9
 Seasonal naive,raw,lag_168,Val 2024,religious_arife,24,6014.1
 Seasonal naive,raw,lag_168,Val 2024,religious_bridge,96,5430.0
 Seasonal naive,raw,lag_168,Val 2024,religious_holiday,168,11095.9
+ElasticNet,raw,A+B+C+D,CV,national_arife,120,1410.6
+ElasticNet,raw,A+B+C+D,CV,national_holiday,792,2260.4
+ElasticNet,raw,A+B+C+D,CV,ordinary,40032,1116.6
+ElasticNet,raw,A+B+C+D,CV,post_religious_week,1656,2426.4
+ElasticNet,raw,A+B+C+D,CV,religious_arife,168,2977.1
+ElasticNet,raw,A+B+C+D,CV,religious_bridge,216,3142.6
+ElasticNet,raw,A+B+C+D,CV,religious_holiday,840,2892.7
+ElasticNet,raw,A+B+C+D,Val 2024,national_arife,24,1554.1
+ElasticNet,raw,A+B+C+D,Val 2024,national_holiday,168,2278.6
+ElasticNet,raw,A+B+C+D,Val 2024,ordinary,7968,1161.6
+ElasticNet,raw,A+B+C+D,Val 2024,post_religious_week,336,2928.5
+ElasticNet,raw,A+B+C+D,Val 2024,religious_arife,24,2448.1
+ElasticNet,raw,A+B+C+D,Val 2024,religious_bridge,96,1503.3
+ElasticNet,raw,A+B+C+D,Val 2024,religious_holiday,168,2036.8
+ElasticNet,relative,A+B+C+D,CV,national_arife,120,1076.9
+ElasticNet,relative,A+B+C+D,CV,national_holiday,792,2109.9
+ElasticNet,relative,A+B+C+D,CV,ordinary,40032,1157.5
+ElasticNet,relative,A+B+C+D,CV,post_religious_week,1656,2769.2
+ElasticNet,relative,A+B+C+D,CV,religious_arife,168,3090.9
+ElasticNet,relative,A+B+C+D,CV,religious_bridge,216,2122.1
+ElasticNet,relative,A+B+C+D,CV,religious_holiday,840,2865.8
+ElasticNet,relative,A+B+C+D,Val 2024,national_arife,24,2620.6
+ElasticNet,relative,A+B+C+D,Val 2024,national_holiday,168,2378.0
+ElasticNet,relative,A+B+C+D,Val 2024,ordinary,7968,1331.8
+ElasticNet,relative,A+B+C+D,Val 2024,post_religious_week,336,3614.7
+ElasticNet,relative,A+B+C+D,Val 2024,religious_arife,24,2692.1
+ElasticNet,relative,A+B+C+D,Val 2024,religious_bridge,96,2019.4
+ElasticNet,relative,A+B+C+D,Val 2024,religious_holiday,168,2087.7

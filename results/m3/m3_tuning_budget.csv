@@ -1,3 +1,5 @@
 model,target,feature_set,n_iter,cv_folds,scoring,search_space,chosen,best_cv_MAE
 HistGradientBoosting,raw,A+B+C+D,30,5,MAE (MWh),"learning_rate: loguniform(0.02, 0.2); max_iter: randint(200, 1501); max_leaf_nodes: randint(15, 128); min_samples_leaf: randint(10, 201); l2_regularization: loguniform(0.01, 10.0)",l2_regularization=0.05975; learning_rate=0.09195; max_iter=1225; max_leaf_nodes=20; min_samples_leaf=63,1110.5
 HistGradientBoosting,relative,A+B+C+D,30,5,MAE (MWh),"learning_rate: loguniform(0.02, 0.2); max_iter: randint(200, 1501); max_leaf_nodes: randint(15, 128); min_samples_leaf: randint(10, 201); l2_regularization: loguniform(0.01, 10.0)",l2_regularization=0.07476; learning_rate=0.08182; max_iter=899; max_leaf_nodes=94; min_samples_leaf=24,1085.9
+ElasticNet,raw,A+B+C+D,30,5,MAE (MWh),"alpha: loguniform(0.0001, 100.0); l1_ratio: uniform(0.0, 1.0)",alpha=0.0545; l1_ratio=0.7852,1238.6
+ElasticNet,relative,A+B+C+D,30,5,MAE (MWh),"alpha: loguniform(0.0001, 100.0); l1_ratio: uniform(0.0, 1.0)",alpha=0.005661; l1_ratio=0.3664,1280.3
