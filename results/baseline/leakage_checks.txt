@@ -1,0 +1,18 @@
+train 2018-01-30 23:00:00 .. 2023-12-31 23:00:00 (51865 h)
+val   2024-01-01 00:00:00 .. 2024-12-31 23:00:00 (8784 h)
+test  2025-01-01 00:00:00 .. 2025-12-31 23:00:00 (8760 h), locked: not scored in M2
+PASS: splits are chronological and do not overlap
+PASS: split labels agree with TRAIN_END / VAL_END in config.py
+PASS: 5 CV folds, validation years [2019, 2020, 2021, 2022, 2023], training part always earlier
+PASS: HORIZON = 48 h (day-ahead at D-1 10:00 needs >= 48)
+PASS: lag_48 equals load shifted by 48 h
+PASS: lag_168 equals load shifted by 168 h
+PASS: level_7d is the mean of the 168 h ending at t-48
+PASS: level_28d is the mean of the 672 h ending at t-48
+PASS: lag_48_is_day_off refers to the day off 48 h earlier
+PASS: lag168_is_day_off refers to the day off 168 h earlier
+PASS: no target / evaluation-only column is a feature
+PASS: every feature exists in features_hourly.csv
+PASS: ablation steps ['A', 'A+B', 'A+B+C', 'A+B+C+D'] match the proposal (A -> +B -> +C -> +D)
+PASS: no missing values in any feature column
+PASS: scaler statistics come from the training part of the fold only
