@@ -1,29 +1,29 @@
 target,part,day_type,MAE,hours
-raw,CV,national_arife,1031.7,120
-raw,CV,national_holiday,1664.4,792
-raw,CV,ordinary,1013.4,40032
-raw,CV,post_religious_week,2431.3,1656
-raw,CV,religious_arife,2657.2,168
-raw,CV,religious_bridge,3205.0,216
-raw,CV,religious_holiday,2211.6,840
-raw,Val 2024,national_arife,1581.7,24
-raw,Val 2024,national_holiday,1267.1,168
-raw,Val 2024,ordinary,934.6,7968
-raw,Val 2024,post_religious_week,1536.2,336
-raw,Val 2024,religious_arife,1665.8,24
-raw,Val 2024,religious_bridge,2175.2,96
-raw,Val 2024,religious_holiday,1038.5,168
-relative,CV,national_arife,1051.7,120
-relative,CV,national_holiday,1839.8,792
-relative,CV,ordinary,978.6,40032
-relative,CV,post_religious_week,2635.0,1656
-relative,CV,religious_arife,2930.9,168
-relative,CV,religious_bridge,2448.5,216
-relative,CV,religious_holiday,1647.0,840
-relative,Val 2024,national_arife,2153.0,24
-relative,Val 2024,national_holiday,1205.8,168
-relative,Val 2024,ordinary,929.5,7968
-relative,Val 2024,post_religious_week,2207.2,336
-relative,Val 2024,religious_arife,1755.2,24
-relative,Val 2024,religious_bridge,1593.0,96
-relative,Val 2024,religious_holiday,1296.2,168
+raw,CV,national_arife,1183.2,120
+raw,CV,national_holiday,1653.5,792
+raw,CV,ordinary,1005.8,40032
+raw,CV,post_religious_week,2365.5,1656
+raw,CV,religious_arife,3402.9,168
+raw,CV,religious_bridge,2685.7,216
+raw,CV,religious_holiday,2245.0,840
+raw,Val 2024,national_arife,1493.3,24
+raw,Val 2024,national_holiday,1403.0,168
+raw,Val 2024,ordinary,904.5,7968
+raw,Val 2024,post_religious_week,1211.9,336
+raw,Val 2024,religious_arife,2000.3,24
+raw,Val 2024,religious_bridge,1312.3,96
+raw,Val 2024,religious_holiday,1228.5,168
+relative,CV,national_arife,1088.0,120
+relative,CV,national_holiday,1850.5,792
+relative,CV,ordinary,983.7,40032
+relative,CV,post_religious_week,2610.8,1656
+relative,CV,religious_arife,2705.7,168
+relative,CV,religious_bridge,2471.5,216
+relative,CV,religious_holiday,1555.2,840
+relative,Val 2024,national_arife,1741.1,24
+relative,Val 2024,national_holiday,1220.4,168
+relative,Val 2024,ordinary,924.9,7968
+relative,Val 2024,post_religious_week,2208.5,336
+relative,Val 2024,religious_arife,1453.9,24
+relative,Val 2024,religious_bridge,1745.6,96
+relative,Val 2024,religious_holiday,1561.9,168

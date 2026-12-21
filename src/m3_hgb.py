@@ -54,12 +54,15 @@ OUT = ROOT / "results" / "m3"
 N_ITER = 30          # tuning budget, identical for every M3 model
 
 # Search space. Wide enough to include very simple and fairly complex models.
+# Revised once (21 Dec): in the first search (commit abb42ef) the best settings sat at the
+# upper bounds of max_iter (800) and l2_regularization (1.0), so both ranges were widened.
+# The decision used the training-year CV scores only; 2024 was not looked at.
 SEARCH_SPACE = {
     "model__learning_rate": loguniform(0.02, 0.2),     # contribution of each tree
-    "model__max_iter": randint(100, 801),              # number of trees
+    "model__max_iter": randint(200, 1501),             # number of trees (was 100-800)
     "model__max_leaf_nodes": randint(15, 128),         # complexity of each tree
-    "model__min_samples_leaf": randint(20, 201),       # few holiday hours -> keep leaves large
-    "model__l2_regularization": uniform(0.0, 1.0),     # shrinks leaf values
+    "model__min_samples_leaf": randint(10, 201),       # few holiday hours -> keep leaves large
+    "model__l2_regularization": loguniform(0.01, 10.0),  # shrinks leaf values (was 0-1)
 }
 
 
