@@ -29,7 +29,8 @@ Outputs (results/m3/), file names end with the feature set, e.g. _ABCD:
     hgb_search_<target>_<set>.csv      every tried setting with its CV MAE (the tuning log)
     hgb_cv_per_fold_<set>.csv          best setting per target: metrics on every CV fold
     hgb_metrics_<set>.csv              CV mean +/- std and validation 2024, both targets
-    hgb_mae_by_day_type_<set>.csv      MAE per day_type (CV pooled and 2024)
+    (MAE per day_type, all metrics and the tuning row also go to the shared files of
+     m3_common.py: m3_cv_results.csv, m3_summary.csv, m3_mae_by_day_type.csv, ...)
     hgb_tuning_budget_<set>.csv        search space, budget and chosen values (report table)
 """
 import argparse
@@ -39,16 +40,16 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import numpy as np
 import pandas as pd
 from scipy.stats import loguniform, randint, uniform
-from sklearn.base import BaseEstimator, RegressorMixin, clone
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.model_selection import RandomizedSearchCV
 
-from baseline import FORBIDDEN, SEED, load_features, make_pipeline, metrics, year_folds
+from baseline import FORBIDDEN, SEED, load_features, make_pipeline, year_folds
 from build_features import ABLATION_STEPS
 from config import ROOT
+from m3_common import RelativeTarget, record_budget
+from m3_common import evaluate as shared_evaluate
 
 OUT = ROOT / "results" / "m3"
 N_ITER = 30          # tuning budget, identical for every M3 model
@@ -64,24 +65,6 @@ SEARCH_SPACE = {
     "model__min_samples_leaf": randint(10, 201),       # few holiday hours -> keep leaves large
     "model__l2_regularization": loguniform(0.01, 10.0),  # shrinks leaf values (was 0-1)
 }
-
-
-class RelativeTarget(BaseEstimator, RegressorMixin):
-    """Fits `estimator` on load / level_7d and returns predictions in MWh.
-
-    level_7d is the mean load of the 7 days ending 48 h before the hour, so it is known at
-    forecast time and the back-transformation leaks nothing."""
-
-    def __init__(self, estimator, level_col="level_7d"):
-        self.estimator = estimator
-        self.level_col = level_col
-
-    def fit(self, X, y):
-        self.estimator_ = clone(self.estimator).fit(X, y / X[self.level_col])
-        return self
-
-    def predict(self, X):
-        return self.estimator_.predict(X) * X[self.level_col].to_numpy()
 
 
 def build_model(features: list, target: str):
@@ -101,37 +84,6 @@ def tune(train: pd.DataFrame, features: list, target: str, n_iter: int) -> Rando
     return search
 
 
-def score(y: pd.Series, p: pd.Series, held: pd.DataFrame) -> dict:
-    r = metrics(y, p, held["lag_168"])
-    r["bias"] = (y - p).mean()          # > 0: the model under-predicts on average
-    return r
-
-
-def evaluate_best(train, val, best_model, label: str):
-    """Refits the chosen setting on every fold (CV metrics, train-val gap) and on all
-    training years (validation 2024). Returns per-fold rows and absolute errors."""
-    rows, errs = [], []
-    for year, (a, b) in zip([2019, 2020, 2021, 2022, 2023], year_folds(train)):
-        fit, held = train.iloc[a], train.iloc[b]
-        m = clone(best_model).fit(fit, fit["load"])
-        p = pd.Series(m.predict(held), index=held.index)
-        p_fit = pd.Series(m.predict(fit), index=fit.index)
-        r = score(held["load"], p, held)
-        r["train_MAE"] = (fit["load"] - p_fit).abs().mean()
-        rows.append({"target": label, "split": f"CV {year}", **r})
-        errs.append(pd.DataFrame({"abs_err": (held["load"] - p).abs(),
-                                  "day_type": held["day_type"], "part": "CV"}))
-    m = clone(best_model).fit(train, train["load"])
-    p = pd.Series(m.predict(val), index=val.index)
-    p_fit = pd.Series(m.predict(train), index=train.index)
-    r = score(val["load"], p, val)
-    r["train_MAE"] = (train["load"] - p_fit).abs().mean()
-    rows.append({"target": label, "split": "Val 2024", **r})
-    errs.append(pd.DataFrame({"abs_err": (val["load"] - p).abs(),
-                              "day_type": val["day_type"], "part": "Val 2024"}))
-    return rows, pd.concat(errs).assign(target=label)
-
-
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--features", default="A+B+C+D", choices=list(ABLATION_STEPS))
@@ -149,7 +101,7 @@ def main() -> None:
     print(f"features {args.features} ({len(features)}), train {len(train)} h, val {len(val)} h, "
           f"budget {args.n_iter} settings x 5 folds")
 
-    per_fold, errors, budget = [], [], []
+    per_fold, budget = [], []
     for target in args.targets:
         t0 = time.time()
         search = tune(train, features, target, args.n_iter)
@@ -159,11 +111,13 @@ def main() -> None:
         print(f"[{target}] best CV MAE {-search.best_score_:.1f} MWh "
               f"({time.time() - t0:.0f} s)")
 
-        model, _ = build_model(features, target)
+        model, space = build_model(features, target)
         model.set_params(**best)
-        rows, err = evaluate_best(train, val, model, target)
-        per_fold += rows
-        errors.append(err)
+        # shared evaluation: same metrics and files as every other M3 model
+        folds_t = shared_evaluate(model, train, val, model_name="HistGradientBoosting",
+                                  target=target, feature_set=args.features)
+        record_budget("HistGradientBoosting", target, args.features, space, search)
+        per_fold += folds_t.drop(columns=["model", "feature_set"]).to_dict("records")
         budget.append({"model": "HistGradientBoosting", "target": target,
                        "feature_set": args.features, "n_iter": args.n_iter, "cv_folds": 5,
                        "search_space": "; ".join(f"{k.split('__')[-1]}: {v.dist.name}{v.args}"
@@ -184,9 +138,7 @@ def main() -> None:
     table["train_val_gap_val2024"] = table["MAE_val2024"] - table["train_MAE_val2024"]
     table.round(3).to_csv(OUT / f"hgb_metrics_{tag}.csv")
 
-    by_type = (pd.concat(errors).groupby(["target", "part", "day_type"])["abs_err"]
-               .agg(["mean", "size"]).round(1).rename(columns={"mean": "MAE", "size": "hours"}))
-    by_type.to_csv(OUT / f"hgb_mae_by_day_type_{tag}.csv")
+    # MAE by day_type is now in the shared file results/m3/m3_mae_by_day_type.csv
     pd.DataFrame(budget).to_csv(OUT / f"hgb_tuning_budget_{tag}.csv", index=False)
 
     chosen = table["MAE_mean"].idxmin()
