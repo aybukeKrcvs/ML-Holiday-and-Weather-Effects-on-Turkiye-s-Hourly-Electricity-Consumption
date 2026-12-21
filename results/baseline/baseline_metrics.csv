@@ -1,0 +1,11 @@
+model,evaluated_on,MAE,RMSE,R2,MAPE,skill_vs_SN
+seasonal_naive_168h,"train CV, 5 year folds",1693.020 ± 51.937,2847.777 ± 137.036,0.727 ± 0.052,4.945 ± 0.342,0.000 ± 0.000
+persistence_48h,"train CV, 5 year folds",2744.970 ± 74.926,3898.379 ± 114.039,0.493 ± 0.052,8.004 ± 0.432,-0.623 ± 0.080
+mean_of_training_data,"train CV, 5 year folds",4905.405 ± 639.798,5972.171 ± 834.021,-0.181 ± 0.217,13.731 ± 0.885,-1.900 ± 0.386
+seasonal_naive_168h,"train CV, special periods removed",1650.311 ± 102.062,2821.408 ± 167.710,0.717 ± 0.045,4.710 ± 0.436,0.000 ± 0.000
+persistence_48h,"train CV, special periods removed",2747.763 ± 83.570,3905.490 ± 121.710,0.457 ± 0.090,7.875 ± 0.251,-0.670 ± 0.119
+mean_of_training_data,"train CV, special periods removed",4778.278 ± 666.932,5793.962 ± 876.760,-0.173 ± 0.189,13.066 ± 0.822,-1.900 ± 0.394
+seasonal_naive_168h,validation 2024,2042.259,3307.093,0.741,5.484,0.000
+persistence_48h,validation 2024,3086.057,4338.808,0.554,8.125,-0.511
+mean_of_training_data,validation 2024,6088.395,7544.794,-0.350,14.880,-1.981
+epias_official_day_ahead,validation 2024,1351.729,1830.940,0.921,3.521,0.338

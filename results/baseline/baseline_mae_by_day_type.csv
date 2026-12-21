@@ -1,0 +1,15 @@
+day_type,evaluated_on,hours,seasonal_naive_168h,persistence_48h,mean_of_training_data,epias_official_day_ahead
+religious_holiday,validation 2024,168,11096.0,5488.0,7463.0,1908.0
+post_religious_week,validation 2024,336,8122.0,3444.0,5950.0,1644.0
+religious_arife,validation 2024,24,6014.0,11293.0,2103.0,1901.0
+religious_bridge,validation 2024,96,5430.0,5050.0,5733.0,4084.0
+national_holiday,validation 2024,168,3794.0,3689.0,4491.0,1777.0
+national_arife,validation 2024,24,3057.0,2208.0,3201.0,2219.0
+ordinary,validation 2024,7968,1502.0,2962.0,6124.0,1282.0
+religious_holiday,train CV (5 folds pooled),840,9753.0,4684.0,7244.0,
+post_religious_week,train CV (5 folds pooled),1656,7001.0,3929.0,5458.0,
+religious_arife,train CV (5 folds pooled),168,6563.0,7348.0,5477.0,
+religious_bridge,train CV (5 folds pooled),216,4894.0,3807.0,3857.0,
+national_holiday,train CV (5 folds pooled),792,3291.0,3466.0,4688.0,
+national_arife,train CV (5 folds pooled),120,1314.0,1665.0,3262.0,
+ordinary,train CV (5 folds pooled),40032,1236.0,2619.0,4846.0,
