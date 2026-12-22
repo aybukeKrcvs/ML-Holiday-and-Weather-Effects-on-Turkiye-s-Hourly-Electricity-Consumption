@@ -1,0 +1,3 @@
+model,target,feature_set,n_iter,cv_folds,search_space,chosen,best_cv_MAE
+HistGradientBoosting,raw,A,30,5,"learning_rate: loguniform(0.02, 0.2); max_iter: randint(200, 1501); max_leaf_nodes: randint(15, 128); min_samples_leaf: randint(10, 201); l2_regularization: loguniform(0.01, 10.0)",l2_regularization=0.1003; learning_rate=0.02779; max_iter=330; max_leaf_nodes=36; min_samples_leaf=62,1430.0542502872336
+HistGradientBoosting,relative,A,30,5,"learning_rate: loguniform(0.02, 0.2); max_iter: randint(200, 1501); max_leaf_nodes: randint(15, 128); min_samples_leaf: randint(10, 201); l2_regularization: loguniform(0.01, 10.0)",l2_regularization=0.07476; learning_rate=0.08182; max_iter=899; max_leaf_nodes=94; min_samples_leaf=24,1478.8492010825655
