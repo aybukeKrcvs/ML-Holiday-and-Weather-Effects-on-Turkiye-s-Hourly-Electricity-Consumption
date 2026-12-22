@@ -26,7 +26,9 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Run Random Forest M3
         working-directory: src
-        run: python m3_rf.py --features "${{ inputs.features }}" --n-iter "${{ inputs.n_iter }}"
+        run: |
+          python build_features.py
+          python m3_rf.py --features "${{ inputs.features }}" --n-iter "${{ inputs.n_iter }}"
       - name: Commit and push results
         run: |
           git config user.name "github-actions[bot]"
