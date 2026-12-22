@@ -237,31 +237,31 @@ HistGradientBoosting,relative,A+B+C,Val 2024,post_religious_week,336,2144.7
 HistGradientBoosting,relative,A+B+C,Val 2024,religious_arife,24,7882.6
 HistGradientBoosting,relative,A+B+C,Val 2024,religious_bridge,96,5054.5
 HistGradientBoosting,relative,A+B+C,Val 2024,religious_holiday,168,8114.4
-RandomForest,raw,A+B+C+D,CV,national_arife,120,1043.6
-RandomForest,raw,A+B+C+D,CV,national_holiday,792,2876.8
-RandomForest,raw,A+B+C+D,CV,ordinary,40032,1171.0
-RandomForest,raw,A+B+C+D,CV,post_religious_week,1656,3332.8
-RandomForest,raw,A+B+C+D,CV,religious_arife,168,6481.1
-RandomForest,raw,A+B+C+D,CV,religious_bridge,216,2892.3
-RandomForest,raw,A+B+C+D,CV,religious_holiday,840,4613.0
-RandomForest,raw,A+B+C+D,Val 2024,national_arife,24,2648.4
-RandomForest,raw,A+B+C+D,Val 2024,national_holiday,168,3096.8
-RandomForest,raw,A+B+C+D,Val 2024,ordinary,7968,1259.0
-RandomForest,raw,A+B+C+D,Val 2024,post_religious_week,336,3244.0
-RandomForest,raw,A+B+C+D,Val 2024,religious_arife,24,4777.9
-RandomForest,raw,A+B+C+D,Val 2024,religious_bridge,96,3491.1
-RandomForest,raw,A+B+C+D,Val 2024,religious_holiday,168,2352.7
-RandomForest,relative,A+B+C+D,CV,national_arife,120,1176.6
-RandomForest,relative,A+B+C+D,CV,national_holiday,792,2582.9
-RandomForest,relative,A+B+C+D,CV,ordinary,40032,1099.9
-RandomForest,relative,A+B+C+D,CV,post_religious_week,1656,3480.5
-RandomForest,relative,A+B+C+D,CV,religious_arife,168,5831.5
-RandomForest,relative,A+B+C+D,CV,religious_bridge,216,2586.1
-RandomForest,relative,A+B+C+D,CV,religious_holiday,840,2471.3
-RandomForest,relative,A+B+C+D,Val 2024,national_arife,24,3064.0
-RandomForest,relative,A+B+C+D,Val 2024,national_holiday,168,2357.0
-RandomForest,relative,A+B+C+D,Val 2024,ordinary,7968,1119.8
-RandomForest,relative,A+B+C+D,Val 2024,post_religious_week,336,3209.4
-RandomForest,relative,A+B+C+D,Val 2024,religious_arife,24,5602.4
-RandomForest,relative,A+B+C+D,Val 2024,religious_bridge,96,2824.0
-RandomForest,relative,A+B+C+D,Val 2024,religious_holiday,168,2023.4
+RandomForest,raw,A+B+C+D,CV,national_arife,120,921.5
+RandomForest,raw,A+B+C+D,CV,national_holiday,792,2155.8
+RandomForest,raw,A+B+C+D,CV,ordinary,40032,1073.0
+RandomForest,raw,A+B+C+D,CV,post_religious_week,1656,2653.7
+RandomForest,raw,A+B+C+D,CV,religious_arife,168,5811.6
+RandomForest,raw,A+B+C+D,CV,religious_bridge,216,2532.9
+RandomForest,raw,A+B+C+D,CV,religious_holiday,840,2671.1
+RandomForest,raw,A+B+C+D,Val 2024,national_arife,24,2679.8
+RandomForest,raw,A+B+C+D,Val 2024,national_holiday,168,2099.8
+RandomForest,raw,A+B+C+D,Val 2024,ordinary,7968,1094.7
+RandomForest,raw,A+B+C+D,Val 2024,post_religious_week,336,2252.7
+RandomForest,raw,A+B+C+D,Val 2024,religious_arife,24,4784.7
+RandomForest,raw,A+B+C+D,Val 2024,religious_bridge,96,2568.2
+RandomForest,raw,A+B+C+D,Val 2024,religious_holiday,168,1704.1
+RandomForest,relative,A+B+C+D,CV,national_arife,120,1177.2
+RandomForest,relative,A+B+C+D,CV,national_holiday,792,2383.2
+RandomForest,relative,A+B+C+D,CV,ordinary,40032,1047.9
+RandomForest,relative,A+B+C+D,CV,post_religious_week,1656,2982.5
+RandomForest,relative,A+B+C+D,CV,religious_arife,168,4352.6
+RandomForest,relative,A+B+C+D,CV,religious_bridge,216,2185.7
+RandomForest,relative,A+B+C+D,CV,religious_holiday,840,1971.5
+RandomForest,relative,A+B+C+D,Val 2024,national_arife,24,2910.4
+RandomForest,relative,A+B+C+D,Val 2024,national_holiday,168,1820.0
+RandomForest,relative,A+B+C+D,Val 2024,ordinary,7968,1048.8
+RandomForest,relative,A+B+C+D,Val 2024,post_religious_week,336,2787.3
+RandomForest,relative,A+B+C+D,Val 2024,religious_arife,24,4038.2
+RandomForest,relative,A+B+C+D,Val 2024,religious_bridge,96,2341.7
+RandomForest,relative,A+B+C+D,Val 2024,religious_holiday,168,1365.0
