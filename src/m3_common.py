@@ -1,6 +1,6 @@
 """M3: shared infrastructure for every candidate model.
 
-Owner: Lead Data Scientist (Validation & Integrity).
+Owner: Rümeysa Kara.
 
 Every M3 script (m3_linear.py, m3_hgb.py, the random forest script and the ablation) uses
 the functions below, so that all models share
