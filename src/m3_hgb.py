@@ -1,6 +1,6 @@
 """M3: HistGradientBoostingRegressor, hyperparameter tuning and raw vs. relative target.
 
-Owner: Lead ML Engineer (Modeling & Reproducibility).
+Owner: Ezgi Rana Yavuz.
 
 What this script does
   * Tunes HistGradientBoostingRegressor with RandomizedSearchCV on the five calendar-year
