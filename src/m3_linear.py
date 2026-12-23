@@ -1,6 +1,6 @@
 """M3: regularized linear model (ElasticNet, Ch. 4) with the shared tuning and evaluation.
 
-Owner: Lead Data Scientist (Validation & Integrity).
+Owner: Rümeysa Kara.
 
 Why a regularized linear model
   * lag_168, level_7d and level_28d are strongly correlated (M2); the L2 part of the
