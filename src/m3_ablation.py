@@ -48,10 +48,10 @@ SN = "Seasonal naive"
 # day types shown in the figure, in reading order (the research question is about holidays)
 DAY_TYPES = ["ordinary", "national_holiday", "religious_arife", "religious_holiday",
              "religious_bridge", "post_religious_week"]
-DAY_LABELS = {"ordinary": "Ordinary", "national_holiday": "National\nholiday",
-              "national_arife": "National\narife", "religious_arife": "Religious\narife",
-              "religious_holiday": "Religious\nholiday", "religious_bridge": "Religious\nbridge",
-              "post_religious_week": "Post-religious\nweek"}
+DAY_LABELS = {"ordinary": "Ordinary", "national_holiday": "Nat.\nholiday",
+              "national_arife": "Nat.\narife", "religious_arife": "Rel.\narife",
+              "religious_holiday": "Rel.\nholiday", "religious_bridge": "Rel.\nbridge",
+              "post_religious_week": "Post-rel.\nweek"}
 # one-hue ordinal ramp (light -> dark = fewer -> more feature groups), checked for contrast
 STEP_COLORS = dict(zip(STEPS, ["#84b9f3", "#338ced", "#1b64be", "#0e3d7e"]))
 
@@ -129,11 +129,11 @@ def figure(cv: pd.DataFrame, dt: pd.DataFrame) -> None:
         print("  no model results yet, figure skipped")
         return
     sn = dt[(dt["model"] == SN) & (dt["part"] == "CV")].set_index("day_type")["MAE"]
-    fig, axes = plt.subplots(len(panels), 1, figsize=(7.2, 2.9 * len(panels)), sharey=True,
-                             squeeze=False)
+    # panels side by side so the figure fits a two-column page as one wide figure
+    fig, axes = plt.subplots(1, len(panels), figsize=(7.2, 2.6), sharey=True, squeeze=False)
     x = np.arange(len(DAY_TYPES))
     w = 0.19
-    for ax, (model, target) in zip(axes[:, 0], panels):
+    for ax, (model, target) in zip(axes[0, :], panels):
         d = dt[(dt["model"] == model) & (dt["target"] == target) & (dt["part"] == "CV")]
         for i, step in enumerate(STEPS):
             s = d[d["feature_set"] == step].set_index("day_type")["MAE"].reindex(DAY_TYPES)
@@ -143,10 +143,11 @@ def figure(cv: pd.DataFrame, dt: pd.DataFrame) -> None:
                    label=step, zorder=3)
         ax.scatter(x, sn.reindex(DAY_TYPES).values, marker="_", s=420, linewidths=2,
                    color="#3d3d3d", zorder=4, label="Seasonal naive")
-        ax.set_title(f"{model} ({target} target)", fontsize=9, loc="left")
+        ax.set_title(f"{model} ({target} target)", fontsize=8.5, loc="left")
         ax.set_xticks(x)
-        ax.set_xticklabels([DAY_LABELS[t] for t in DAY_TYPES], fontsize=8)
-        ax.set_ylabel("MAE (MWh)", fontsize=8)
+        ax.set_xticklabels([DAY_LABELS[t] for t in DAY_TYPES], fontsize=7.5)
+        if ax is axes[0, 0]:
+            ax.set_ylabel("MAE (MWh), CV folds pooled", fontsize=8)
         ax.tick_params(axis="y", labelsize=8)
         ax.grid(axis="y", color="#e6e6e6", linewidth=0.6, zorder=0)
         for side in ("top", "right"):
@@ -158,10 +159,7 @@ def figure(cv: pd.DataFrame, dt: pd.DataFrame) -> None:
     handles.append(Line2D([], [], color="#3d3d3d", linewidth=2, label="Seasonal naive"))
     fig.legend(handles=handles, fontsize=7.5, ncol=5, frameon=False, loc="upper center",
                bbox_to_anchor=(0.5, 1.0))
-    fig.text(0.01, 0.005, "CV folds 2019-2023 pooled. Bars: cumulative feature sets "
-             "(A calendar+lag, B weather, C national holidays, D religious holidays).",
-             fontsize=7, color="#555555")
-    fig.tight_layout(rect=(0, 0.03, 1, 0.95))
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
     for ext in ("pdf", "png"):
         fig.savefig(OUT / f"F_m3_ablation_day_type.{ext}", dpi=200)
     plt.close(fig)

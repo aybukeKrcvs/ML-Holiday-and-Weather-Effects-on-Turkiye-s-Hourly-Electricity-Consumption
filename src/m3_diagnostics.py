@@ -52,7 +52,8 @@ def plot_train_val_gap(summary: pd.DataFrame) -> None:
     ax1.set_axisbelow(True)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
-    ax1.legend(frameon=False, fontsize=7.5, loc="lower right")
+    ax1.set_xlim(0, 2000)
+    ax1.legend(frameon=False, fontsize=7.5, loc="upper right")
 
     steps = ["A", "A+B", "A+B+C", "A+B+C+D"]
     x = np.arange(len(steps))
@@ -74,7 +75,7 @@ def plot_train_val_gap(summary: pd.DataFrame) -> None:
     ax2.grid(axis="y", color="#e0e0e0", linewidth=0.6)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
-    ax2.legend(frameon=False, fontsize=7.5, loc="upper left")
+    ax2.legend(frameon=False, fontsize=7.5, loc="center right")
 
     fig.tight_layout()
     for ext in ("png", "pdf"):

@@ -8,7 +8,7 @@ copy .env.example .env      # Windows (macOS/Linux: cp .env.example .env)
 # then write your EPİAŞ username and password into .env
 ```
 
-## Run order
+## Run order (M2 + M3)
 ```bash
 cd src
 python fetch_epias.py                 # -> data/raw/epias_realtime_consumption.csv, epias_load_estimation_plan.csv
@@ -18,9 +18,15 @@ python compute_population_weights.py  # -> data/population_weights.csv, CITY_WEI
 python check_holidays.py              # checks the holiday tables (training years) -> results/eda/holidays/
 python build_features.py              # -> data/processed/features_hourly.csv
 python eda.py                         # M2 data audit, outlier tables, figures F1-F6 (training years only)
+python baseline.py                    # M2 baseline checks & metrics -> results/baseline/
+python m3_common.py                   # M3 seasonal naive reference & summary table -> results/m3/
+python m3_linear.py                   # M3 ElasticNet (raw & relative)
+python m3_hgb.py                      # M3 HistGradientBoosting (raw & relative)
+python m3_rf.py                       # M3 RandomForest (raw & relative)
+python m3_ablation.py                 # M3 feature ablation summary & figure
+python m3_diagnostics.py              # M3 train-val gap & 2024 true residual plots
 ```
-Or open `notebooks/M2_EDA_and_Baseline.ipynb` and run all cells: it calls the same
-functions in `src/` and shows the tables and figures.
+Or open `notebooks/M2_EDA_and_Baseline.ipynb` (M2) and `notebooks/M3_Model_Comparison.ipynb` (M3) and click **Run All**.
 
 ## Forecast setting
 All 24 hours of day D are forecast on day D-1 at 10:00. Load features therefore use values
