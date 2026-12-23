@@ -15,7 +15,7 @@ python fetch_epias.py                 # -> data/raw/epias_realtime_consumption.c
 python fetch_weather.py               # -> data/raw/weather_hourly.csv (seven cities)
 python compute_population_weights.py  # -> data/population_weights.csv, CITY_WEIGHTS for config.py
 # fill data/holidays_religious.csv (16 rows) and admin_leave_days in data/holidays_national.csv
-python check_holidays.py              # checks the holiday tables (training years) -> results/eda/holidays/
+python check_holidays.py              # checks the holiday tables (training years) -> results/eda/holidays/train_only/
 python build_features.py              # -> data/processed/features_hourly.csv
 python eda.py                         # M2 data audit, outlier tables, figures F1-F6 (training years only)
 python baseline.py                    # M2 baseline checks & metrics -> results/baseline/
@@ -23,8 +23,11 @@ python m3_common.py                   # M3 seasonal naive reference & summary ta
 python m3_linear.py                   # M3 ElasticNet (raw & relative)
 python m3_hgb.py                      # M3 HistGradientBoosting (raw & relative)
 python m3_rf.py                       # M3 RandomForest (raw & relative)
+# ablation steps (A+B+C+D is run above):
+#   python m3_linear.py --features A   (and A+B, A+B+C); the same for m3_hgb.py
 python m3_ablation.py                 # M3 feature ablation summary & figure
 python m3_diagnostics.py              # M3 train-val gap & 2024 true residual plots
+python m3_target_figure.py            # M3 raw vs. relative target figure
 ```
 Or open `notebooks/M2_EDA_and_Baseline.ipynb` (M2) and `notebooks/M3_Model_Comparison.ipynb` (M3) and click **Run All**.
 
